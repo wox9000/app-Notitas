@@ -20,8 +20,8 @@ Aplicación web para generar e imprimir notas y comunicaciones breves en formato
 ### 1️⃣ Clonar el repositorio
 
 ```bash
-git clone https://github.com/wox9000/notitas-escolares.git
-cd notitas-escolares
+git clone https://github.com/wox9000/app-Notitas.git
+cd app-Notitas
 ```
 
 ### 2️⃣ Abrir el archivo **index.html** en un navegador
@@ -39,7 +39,7 @@ Puedes alojar la app en **GitHub Pages**, **Netlify**, **Vercel**, o cualquier o
 1. Sube el repositorio a GitHub.
 2. Ve a la pestaña **Settings > Pages**.
 3. Selecciona la rama donde está `index.html` y guarda los cambios.
-4. ¡Listo! Tu app estará disponible en `https://tuusuario.github.io/notitas-escolares/`
+4. ¡Listo! Tu app estará disponible en `https://tuusuario.github.io/app-Notitas/`
 
 ---
 

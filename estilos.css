@@ -1,75 +1,27 @@
-/* Estilos generales */
-body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #e0f7fa;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    margin: 0;
-    text-align: center;
-}
+/* Estilos propios de Notitas. La estética común está en escolar.css */
 
-h1 {
-    color: #01579b;
-    margin-bottom: 20px;
-    font-size: 2.5em;
-}
+/* ---------- Pantalla ---------- */
+.contenedor{max-width:900px;margin:0 auto}
 
-.contenedor {
-    background-color: white;
-    padding: 30px;
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    width: 90%;
-    max-width: 800px;
+/* Editor: la caja tiene el mismo ancho, borde, relleno y letra que cada
+   copia impresa (.nota), así el corte de líneas es el mismo que en papel. */
+.editor-container{display:flex;justify-content:center;margin:4px 0 10px}
+textarea#mensaje{
+    width:10cm;max-width:100%;min-height:8em;
+    padding:5px;border:1px solid var(--line);border-radius:8px;
+    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;font-size:16px;line-height:normal;
+    background:#fff;color:#000;resize:none;overflow-y:hidden;
+    white-space:pre-wrap;overflow-wrap:break-word;
 }
+textarea#mensaje:focus{outline:3px solid var(--blue);outline-offset:2px}
+.card .hint{margin:0;text-align:center}
+#cuenta{font-variant-numeric:tabular-nums}
 
-/* Editor centrado */
-.editor-container {
-    display: flex;
-    justify-content: center;
-}
+/* Vista previa: la hoja de papel; en celular se desplaza de costado */
+.papel{background:#fff;color:#000;border-radius:6px;box-shadow:0 1px 3px #0002,0 8px 24px #0001;padding:5mm;overflow-x:auto}
 
-textarea {
-    padding: 15px;
-    border: none;
-    border-radius: 8px;
-    resize: none;
-    font-size: 1.1em;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-    transition: box-shadow 0.3s ease;
-    overflow-y: hidden;
-}
-
-textarea:focus {
-    outline: none;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-}
-
-.botones {
-    display: flex;
-    justify-content: center;
-    margin-top: 10px;
-}
-
-button {
-    background-color: #03a9f4;
-    color: white;
-    padding: 12px 25px;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    margin: 0 8px;
-    font-size: 1.1em;
-    transition: background-color 0.3s ease;
-}
-
-button:hover {
-    background-color: #0288d1;
-}
-
-/* Estilo para las cajas de nota en la vista previa */
+/* ---------- Copias de la nota (pantalla e impresión) ----------
+   Letra fijada acá para que el papel no cambie con la tipografía de la app. */
 .nota {
     width: 10cm;
     border: 1px solid #000;
@@ -78,6 +30,10 @@ button:hover {
     word-wrap: break-word;
     white-space: pre-wrap;
     margin: 0.3mm;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 16px;
+    line-height: normal;
+    color: #000;
 }
 
 /* Contenedor de las cajas usando grid para 2 columnas fijas */
@@ -89,31 +45,40 @@ button:hover {
     justify-content: center;
     width: 200mm;
     margin: 0 auto;
-    padding-bottom: 20px; 
-    min-height: 100vh;    /* Ajusta el espacio para que los botones no queden cubiertos */
-}
-#preview:target ~ .footer {
-    display: none;
+    padding-bottom: 20px;
+    min-height: 100vh;
+    box-sizing: content-box; /* como el original: 100vh + 20px (no cambiar) */
 }
 
-/* Regla para que elementos con clase "no-print" se oculten al imprimir */
+/* ---------- Impresión: idéntica a la versión original ---------- */
 @media print {
-    .no-print {
-        display: none !important;
-    }
+    .no-print { display: none !important; }
     body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        line-height: normal;
         background-color: white;
+        color: #000;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+        text-align: center;
     }
     .contenedor {
-        box-shadow: none;
+        display: block;
+        background-color: white;
+        width: 90%;
+        max-width: 800px;
+        margin: 0;
         padding: 0;
+        box-shadow: none;
     }
-    .nota {
-        page-break-inside: avoid; /* Evita cortes en las cajas */
-    }
+    .papel { padding: 0; margin: 0; box-shadow: none; border-radius: 0; overflow: visible; }
+    .nota { page-break-inside: avoid; }
 }
 
-/* Reducción de márgenes en impresión para aprovechar casi toda la hoja */
+/* Márgenes mínimos para aprovechar casi toda la hoja */
 @page {
     size: A4;
     margin: 5mm;

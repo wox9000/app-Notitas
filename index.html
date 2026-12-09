@@ -1,32 +1,47 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
-    <title>App Notitas by wox9000</title>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>App Notitas by wox9000</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap">
+    <link rel="stylesheet" href="escolar.css">
     <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-    <div class="contenedor">
-        <h1 class="no-print">App Notitas</h1>
+    <header class="no-print">
+        <a class="volver" href="https://wox9000.github.io/herramientas-docentes/">← Herramientas docentes</a>
+        <h1>App Notitas</h1>
+        <p>Escribí la nota una vez y salen todas las copias en una hoja A4, en 2 columnas, listas para recortar.</p>
+    </header>
+    <main class="contenedor">
         <!-- Sección de edición (no se imprime) -->
-        <div id="editor" class="no-print">
-            <div class="editor-container">
-                <textarea id="mensaje" placeholder="Escribe tu nota aquí...😎" maxlength="500" style="width: 10cm;"></textarea>
+        <section id="editor" class="no-print">
+            <div class="card">
+                <h2><label for="mensaje">Tu nota</label></h2>
+                <div class="editor-container">
+                    <textarea id="mensaje" placeholder="Escribe tu nota aquí...😎" maxlength="500"></textarea>
+                </div>
+                <p class="hint">En la PC la caja mide 10 cm, como cada copia en la hoja: ves cómo se va a cortar el texto. <span id="cuenta">0</span>/500</p>
             </div>
-            <div class="botones">
-                <button onclick="mostrarPreview()">Previsualizar</button>
+            <div class="bar botones">
+                <button class="btn pri" onclick="mostrarPreview()">Previsualizar</button>
             </div>
-        </div>
+        </section>
         <!-- Sección de vista previa -->
-        <div id="preview" style="display: none;">
-            <!-- Contenedor donde se insertarán las cajas de la nota -->
-            <div id="preview-cajas"></div>
-            <div class="botones no-print">
-                <button onclick="volver()">Volver</button>
-                <button onclick="imprimir()">Imprimir</button>
+        <section id="preview" style="display: none;">
+            <p class="hint no-print">Así sale la hoja A4. Revisala y tocá <b>Imprimir</b>.</p>
+            <div class="papel">
+                <!-- Contenedor donde se insertarán las cajas de la nota -->
+                <div id="preview-cajas"></div>
             </div>
-        </div>
-    </div>
-    <script src="script.js"></script>    
+            <div class="bar botones no-print">
+                <button class="btn" onclick="volver()">← Volver</button>
+                <button class="btn pri" onclick="imprimir()">Imprimir</button>
+            </div>
+        </section>
+    </main>
+    <script src="script.js"></script>
 </body>
 </html>
