@@ -1,0 +1,65 @@
+/* escolar.css — estética común de las herramientas docentes.
+   Extraída de cuadro-calificacion-cge/index.html (la referencia).
+   Requiere en el <head>:
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap">
+*/
+
+/* ---------- Colores (claro / oscuro) ---------- */
+:root{color-scheme:light;--bg:#f4f6f8;--card:#fff;--ink:#14212b;--mute:#5b6b78;--line:#d7dee4;--band:#c9e4ee;--red:#c62828;--blue:#1d5d7a;--okbg:#e6f3ea;--okbd:#9bcfab;--badbg:#fdeaea}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1519;--card:#18222a;--ink:#e6edf2;--mute:#9aabb8;--line:#2a3842;--band:#1d3a47;--red:#ff6b6b;--blue:#7cc3e0;--okbg:#183324;--okbd:#2f6b45;--badbg:#3a1c1c}}
+
+/* ---------- Base y tipografía ---------- */
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+h2{font-size:17px;margin:18px 0 8px}
+[hidden]{display:none!important}
+
+/* ---------- Header con franja celeste ---------- */
+header{background:var(--band);padding:14px max(4vw,14px) 0}
+header h1{margin:0;font-size:22px;line-height:1.15;font-weight:800}
+header p{margin:2px 0 10px;color:var(--mute);font-size:14px}
+header>:last-child:not(.tabs){padding-bottom:12px}
+.volver{display:inline-flex;align-items:center;min-height:44px;margin-top:-10px;color:var(--blue);font-weight:600;font-size:14px;text-decoration:none}
+.volver:hover{text-decoration:underline}
+
+/* ---------- Pestañas ---------- */
+.tabs{display:flex;gap:4px;overflow-x:auto}
+.tabs button{flex:none;border:0;background:transparent;padding:10px 14px;border-radius:10px 10px 0 0;font-weight:600;min-height:44px;white-space:nowrap}
+.tabs button[aria-selected=true]{background:var(--bg)}
+
+/* ---------- Contenido ---------- */
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding:16px max(4vw,14px) 96px}
+.hint{font-size:14px;color:var(--mute);margin:0 0 12px}
+.empty{border:2px dashed var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--mute)}
+
+/* ---------- Botones (44px mínimo) ---------- */
+.tool{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 13px;min-height:44px;font-weight:600;font-size:15px;color:var(--ink)}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+@media (prefers-color-scheme:dark){.btn.pri{color:#0f1519}}
+.btn:disabled{opacity:.5;cursor:default}
+
+/* ---------- Tarjetas ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px}
+.card>h2:first-child{margin-top:4px}
+
+/* ---------- Campos de formulario ---------- */
+.form{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.form label,.campo{display:grid;font-size:14px;color:var(--mute);gap:3px}
+.form input,.form select,.form textarea,.campo input,.campo select,.campo textarea{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--card);font-size:16px;min-height:44px;color:var(--ink);width:100%}
+
+/* ---------- Hoja de vista previa (papel blanco en ambos modos) ---------- */
+.sheet{background:#fff;color:#000;border-radius:6px;box-shadow:0 1px 3px #0002,0 8px 24px #0001;overflow:hidden}
+
+/* ---------- Barra fija inferior ---------- */
+.bar{position:fixed;left:0;right:0;bottom:0;padding:10px max(4vw,14px) calc(10px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;z-index:5}
+.bar .btn{flex:none;white-space:nowrap}
+.msg{font-size:14px;color:var(--mute)}
+
+/* ---------- Impresión: nada de la interfaz sale en papel ---------- */
+@media print{header,.bar,.no-print{display:none!important}}

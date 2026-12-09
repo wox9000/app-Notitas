@@ -60,4 +60,5 @@ var textarea = document.getElementById('mensaje');
 textarea.addEventListener('input', function() {
     this.style.height = 'auto';
     this.style.height = this.scrollHeight + 'px';
+    document.getElementById('cuenta').textContent = this.value.length;
 });
